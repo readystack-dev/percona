@@ -2,20 +2,34 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fpercona-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/percona) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/percona)](https://hub.docker.com/r/readystack/percona)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fpercona-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/percona) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/percona)](https://hub.docker.com/r/readystack/percona) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/percona) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
 
 # Percona: ReadyStack build kit
 
 The offline build kit for the Docker image `readystack/percona:9.7.2-3-CE-ubuntu24.04-r6`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
 - Release: [9.7.2-3-CE-ubuntu24.04-r6](https://github.com/readystack-dev/percona/releases/tag/9.7.2-3-CE-ubuntu24.04-r6)
-- Image: [`docker.io/readystack/percona:9.7.2-3-CE-ubuntu24.04-r6`](https://hub.docker.com/r/readystack/percona/tags), manifest digest `sha256:c104c04c058e61e943b1aff9878ec32498e2c60c19aa7ef333f38c1e8a5ab5c3`
+- Image: [`docker.io/readystack/percona:9.7.2-3-CE-ubuntu24.04-r6`](https://hub.docker.com/r/readystack/percona/tags), manifest digest `sha256:312ec0baf0c186d07f8d282c3e4f0c3af7240691ddc0ee0a97b4f1fdc43acfc7`
 - Product page: https://readystack.dev/products/percona
+- Source and build recipe: https://readystack.dev/products/percona/recipe
+- Build trail: https://readystack.dev/products/percona/trail/9.7.2-3-CE-ubuntu24.04-r6
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=percona
 
 ## The image
 
 Single container. Percona Server for MySQL 9.7.2-3 (9.7 LTS) compiled from the upstream source tag with CMake and installed in /usr/local/mysql. The image is the whole database server: there is no external database and no sidecar. mysqld runs in the foreground as the non-root mysql user. On the first start with an empty data directory the entrypoint creates the data directory in /var/lib/mysql and sets the root password before the server opens a network port.
+
+## This release
+
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-12 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+  - Docker Scout counts 95 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
+- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
+- Runs as a non-root user (`mysql`).
+- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
+- Rebuilt from this kit with network egress blocked on 2026-12-12; the rebuilt image digest is the published one.
+- Base: Ubuntu 24.04.
+
+The current grade, measured again every day, is on https://readystack.dev/products/percona.
 
 Percona is distributed under its upstream licence (GPL-2.0-only); the kit contains upstream's source under that licence, and each vendored component under its own.
 
