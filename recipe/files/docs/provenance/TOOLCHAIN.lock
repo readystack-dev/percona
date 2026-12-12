@@ -69,6 +69,11 @@
       "min_version": "2.39-0ubuntu8.13",
       "package": "libc-bin",
       "reason": "UBUNTU-CVE-2026-100290, UBUNTU-CVE-2026-115819, UBUNTU-CVE-2026-121758, UBUNTU-CVE-2026-124024 \u2026: libc-bin 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13"
+    },
+    {
+      "min_version": "14.2.0-4ubuntu2~24.04.2",
+      "package": "gcc-14-base",
+      "reason": "UBUNTU-CVE-2026-102010, USN-9787-1: gcc-14-base 14.2.0-4ubuntu2~24.04.1 -> 14.2.0-4ubuntu2~24.04.2"
     }
   ],
   "binaries_from_source": [
@@ -94,7 +99,7 @@
     }
   ],
   "build_method": "source-rebuild-c",
-  "chain_id": 1555,
+  "chain_id": 1604,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -169,9 +174,9 @@
     "install_prefix": "/usr/local/mysql",
     "ref": "Percona-Server-9.7.2-3",
     "repo": "https://github.com/percona/percona-server",
-    "source_date_epoch": 1796819393,
+    "source_date_epoch": 1797063895,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 9.7.2-3-CE-ubuntu24.04-r5 was cut (2026-12-09T12:29:53Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 45d3d00fefee, dated 2026-10-29T12:37:28Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 9.7.2-3-CE-ubuntu24.04-r6 was cut (2026-12-12T08:24:55Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 45d3d00fefee, dated 2026-10-29T12:37:28Z (source.commit_epoch).",
     "source_prep": [
       "git submodule update --init --depth 1 --recursive --jobs 4 && test -f storage/rocksdb/rocksdb/CMakeLists.txt && test -f extra/coredumper/CMakeLists.txt && test -f extra/libkmip/CMakeLists.txt && test -d extra/jwt-cpp/include"
     ],
