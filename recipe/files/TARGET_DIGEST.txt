@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:312ec0baf0c186d07f8d282c3e4f0c3af7240691ddc0ee0a97b4f1fdc43acfc7
-config_digest=sha256:3fc986063e554efd8ab532d10cd612c82d824c450ba2c18fd7e3eb5754e75f1e
-tag=readystack/percona:9.7.2-3-CE-ubuntu24.04-r6
+image_manifest_digest=sha256:c97a483e54e0c06918df9e5828ea7725210584c44ebff5ba2d2b4d371feea14e
+config_digest=sha256:1e1052dcece43edc538721bcfa5ab1ebd034296d38179ffede3c198a4d58bf3a
+tag=readystack/percona:9.7.2-3-CE-ubuntu24.04-r7
 probe_port=3306
 probe_path=/
 probe_timeout=180

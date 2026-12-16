@@ -1,9 +1,9 @@
 {
   "bases": [
     {
-      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
-      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
-      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
+      "digest": "sha256:2cdbdced2e493da98397988c0b9d4da21e8d4e4294a9bda51ee17d2df95e246a",
+      "layout": "bases/ubuntu_24.04_71ce974fca84.oci",
+      "ref": "ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb"
     }
   ],
   "engine": {
@@ -16,8 +16,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1797063895,
-    "tree_hash": "sha256:4748dc15fa8abc59c6e50b2f407a171d2d87725331ee02cab698fa4e60c7676d"
+    "source_date_epoch": 1797444096,
+    "tree_hash": "sha256:6bdfef75eecae084d4dcb7ebf60e2e64fdc71c1184af065d6b3f4af9a4cbea2a"
   },
   "probe": {
     "exec": "mysqladmin --protocol=tcp --host=127.0.0.1 --port=3306 --connect-timeout=5 --silent ping",
@@ -29,8 +29,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:3fc986063e554efd8ab532d10cd612c82d824c450ba2c18fd7e3eb5754e75f1e",
-    "image_manifest_digest": "sha256:312ec0baf0c186d07f8d282c3e4f0c3af7240691ddc0ee0a97b4f1fdc43acfc7",
-    "name": "docker.io/readystack/percona:9.7.2-3-CE-ubuntu24.04-r6"
+    "config_digest": "sha256:1e1052dcece43edc538721bcfa5ab1ebd034296d38179ffede3c198a4d58bf3a",
+    "image_manifest_digest": "sha256:c97a483e54e0c06918df9e5828ea7725210584c44ebff5ba2d2b4d371feea14e",
+    "name": "docker.io/readystack/percona:9.7.2-3-CE-ubuntu24.04-r7"
   }
 }
