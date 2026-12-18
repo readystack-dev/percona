@@ -16,8 +16,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1797444096,
-    "tree_hash": "sha256:6bdfef75eecae084d4dcb7ebf60e2e64fdc71c1184af065d6b3f4af9a4cbea2a"
+    "source_date_epoch": 1797530527,
+    "tree_hash": "sha256:d03ede901ce02e271363daace28ffe3bfec4ee433ec1c0969d575d7caef4f4be"
   },
   "probe": {
     "exec": "mysqladmin --protocol=tcp --host=127.0.0.1 --port=3306 --connect-timeout=5 --silent ping",
@@ -29,8 +29,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:1e1052dcece43edc538721bcfa5ab1ebd034296d38179ffede3c198a4d58bf3a",
-    "image_manifest_digest": "sha256:c97a483e54e0c06918df9e5828ea7725210584c44ebff5ba2d2b4d371feea14e",
-    "name": "docker.io/readystack/percona:9.7.2-3-CE-ubuntu24.04-r7"
+    "config_digest": "sha256:293b01500c756586500b16000e29118557d4c1fb71820e09b9f2f499719ef0ae",
+    "image_manifest_digest": "sha256:9f1b5068e38a5e02fb307d1ea251835d3d3c023644d95f9bbb84e21e0a85e73e",
+    "name": "docker.io/readystack/percona:9.7.2-3-CE-ubuntu24.04-r8"
   }
 }
