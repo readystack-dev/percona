@@ -16,9 +16,9 @@
       "reason": "CVE-2026-103111, CVE-2026-86145, CVE-2026-89157, CVE-2026-89161: libpcre2-8-0 10.42-4ubuntu2.1 -> 10.42-4ubuntu2.2"
     },
     {
-      "min_version": "5.38.2-3.2ubuntu0.8",
+      "min_version": "5.38.2-3.2ubuntu0.9",
       "package": "perl-base",
-      "reason": "USN-9806-1: perl-base 5.38.2-3.2ubuntu0.7 -> 5.38.2-3.2ubuntu0.8"
+      "reason": "USN-9884-1: perl-base 5.38.2-3.2ubuntu0.8 -> 5.38.2-3.2ubuntu0.9"
     },
     {
       "min_version": "0.10.6-2ubuntu0.6",
@@ -84,6 +84,11 @@
       "min_version": "1:4.13+dfsg1-4ubuntu3.4",
       "package": "passwd",
       "reason": "USN-9867-1: passwd 1:4.13+dfsg1-4ubuntu3.2 -> 1:4.13+dfsg1-4ubuntu3.4"
+    },
+    {
+      "min_version": "8.5.0-2ubuntu10.17",
+      "package": "libcurl4t64",
+      "reason": "UBUNTU-CVE-2026-8926: libcurl4t64 8.5.0-2ubuntu10.16 -> 8.5.0-2ubuntu10.17"
     }
   ],
   "binaries_from_source": [
@@ -109,7 +114,7 @@
     }
   ],
   "build_method": "source-rebuild-c",
-  "chain_id": 1676,
+  "chain_id": 1704,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -184,9 +189,9 @@
     "install_prefix": "/usr/local/mysql",
     "ref": "Percona-Server-9.7.2-3",
     "repo": "https://github.com/percona/percona-server",
-    "source_date_epoch": 1797530527,
+    "source_date_epoch": 1797617076,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 9.7.2-3-CE-ubuntu24.04-r8 was cut (2026-12-17T18:02:07Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 45d3d00fefee, dated 2026-10-29T12:37:28Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 9.7.2-3-CE-ubuntu24.04-r9 was cut (2026-12-18T18:04:36Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 45d3d00fefee, dated 2026-10-29T12:37:28Z (source.commit_epoch).",
     "source_prep": [
       "git submodule update --init --depth 1 --recursive --jobs 4 && test -f storage/rocksdb/rocksdb/CMakeLists.txt && test -f extra/coredumper/CMakeLists.txt && test -f extra/libkmip/CMakeLists.txt && test -d extra/jwt-cpp/include"
     ],

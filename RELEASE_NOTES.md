@@ -1,26 +1,26 @@
-# Percona 9.7.2-3 — ReadyStack release `9.7.2-3-CE-ubuntu24.04-r8`
+# Percona 9.7.2-3 — ReadyStack release `9.7.2-3-CE-ubuntu24.04-r9`
 
-Generated 2026-12-18 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
+Generated 2026-12-19 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
 
 ## Release
 
-- **Image:** `readystack/percona:9.7.2-3-CE-ubuntu24.04-r8` (linux/amd64). Index digest `sha256:b7a48f893592cc95db9111017c3ddbf1009ce5ac2e7e0e61eaf1c296f75316ee` [`docs/provenance/LOCKED_DIGEST.txt`].
-- **Image manifest digest:** `sha256:9f1b5068e38a5e02fb307d1ea251835d3d3c023644d95f9bbb84e21e0a85e73e` [`TARGET_DIGEST.txt`].
+- **Image:** `readystack/percona:9.7.2-3-CE-ubuntu24.04-r9` (linux/amd64). Index digest `sha256:b57e60fed4f9042af7fbb24439556b942caf69a29085c1eafe312275070732cc` [`docs/provenance/LOCKED_DIGEST.txt`].
+- **Image manifest digest:** `sha256:e9fb17e380b13f6450415dd9c17cbbb93c1b25e224a3297e5d1c3734527c09ef` [`TARGET_DIGEST.txt`].
 - **Upstream:** Percona 9.7.2-3 built from source at `Percona-Server-9.7.2-3` of https://github.com/percona/percona-server — upstream notes: https://github.com/percona/percona-server/releases/tag/Percona-Server-9.7.2-3 [`docs/provenance/BUILD_RECIPE.json`].
 - **Base image:** `ubuntu:24.04`; runtime user `mysql`.
 - **Build:** `source-rebuild-c`, compiled offline with `--network=none`.
-- **Supersedes:** ReadyStack release `9.7.2-3-CE-ubuntu24.04-r7`.
+- **Supersedes:** ReadyStack release `9.7.2-3-CE-ubuntu24.04-r8`.
 
 ## What changed in this release
 
 - Upstream version unchanged (9.7.2-3); ReadyStack rebuild.
-- Percona 9.7.2-3 is unchanged from the release this supersedes (9.7.2-3-CE-ubuntu24.04-r7); this release rebuilds it. Changes: login moves from 1:4.13+dfsg1-4ubuntu3.2 to 1:4.13+dfsg1-4ubuntu3.4 (USN-9867-1); passwd moves from 1:4.13+dfsg1-4ubuntu3.2 to 1:4.13+dfsg1-4ubuntu3.4 (USN-9867-1). Settings, ports and data volumes are those of 9.7.2-3-CE-ubuntu24.04-r7: replace the container with this image on the same volumes.
+- Percona 9.7.2-3 is unchanged from the release this supersedes (9.7.2-3-CE-ubuntu24.04-r8); this release rebuilds it. Changes: libcurl4t64 moves from 8.5.0-2ubuntu10.16 to 8.5.0-2ubuntu10.17 (UBUNTU-CVE-2026-8926); perl-base moves from 5.38.2-3.2ubuntu0.8 to 5.38.2-3.2ubuntu0.9 (USN-9884-1). Settings, ports and data volumes are those of 9.7.2-3-CE-ubuntu24.04-r8: replace the container with this image on the same volumes.
 
-## Security status at release (measured 2026-12-17)
+## Security status at release (measured 2026-12-18)
 
 - **Docker Scout:** 0 fixable critical/high vulnerabilities; runs as `mysql` (non-root); SBOM + provenance attestations present (SPDX SBOM + SLSA v1) [`docs/provenance/SCOUT_VERDICT.json`].
 - **OSV cross-check:** no fixable critical/high vulnerability beyond Docker Scout's findings.
-- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/percona:9.7.2-3-CE-ubuntu24.04-r8` (signatures are recorded in the public Sigstore transparency log).
+- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/percona:9.7.2-3-CE-ubuntu24.04-r9` (signatures are recorded in the public Sigstore transparency log).
 - **ReadyStack release check at release:** passed (ReadyStack's own test, not a Docker Scout grade). Vulnerabilities are disclosed every day and the image never changes, so it is re-checked daily, beside Docker Scout's own dated grade, at https://readystack.dev/queue.
 - **Before exposing this service:** MYSQL_ROOT_HOST defaults to %, so root can log in over the network with its password; set MYSQL_ROOT_HOST=localhost on the first start to create no network root account, or restrict it to an address or subnet.
 - **Before exposing this service:** The TLS certificate the server generates on its first start is self-signed; clients that verify certificates need your own certificate, configured with ssl_cert and ssl_key in a file under /etc/mysql/conf.d/.
@@ -28,7 +28,7 @@ Generated 2026-12-18 from this release's build records and strategy. Statements 
 
 ## Reproducibility
 
-Rebuilds offline from this archive to the identical image digest `sha256:9f1b5068e38a5e02fb307d1ea251835d3d3c023644d95f9bbb84e21e0a85e73e`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
+Rebuilds offline from this archive to the identical image digest `sha256:e9fb17e380b13f6450415dd9c17cbbb93c1b25e224a3297e5d1c3734527c09ef`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
 
 ## Validation
 
@@ -36,7 +36,7 @@ Rebuilds offline from this archive to the identical image digest `sha256:9f1b506
 
 ## Known issues
 
-- None found (reviewed by held semantic review (Claude) on 2026-12-18).
+- None found (reviewed by held semantic review (Claude) on 2026-12-19).
 
 ## Defects fixed
 
@@ -47,7 +47,7 @@ Rebuilds offline from this archive to the identical image digest `sha256:9f1b506
 ```
 sha256sum -c CHECKSUMS.sha256
 ./BUILD_OFFLINE.sh && ./VERIFY_OFFLINE.sh --online
-cosign verify --key https://readystack.dev/keys/cosign.pub readystack/percona:9.7.2-3-CE-ubuntu24.04-r8
+cosign verify --key https://readystack.dev/keys/cosign.pub readystack/percona:9.7.2-3-CE-ubuntu24.04-r9
 ```
 
 ReadyStack records every signature in the public Sigstore transparency log (Rekor), so the command needs no extra flags.
