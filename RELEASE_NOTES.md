@@ -1,26 +1,26 @@
-# Percona 9.7.2-3 — ReadyStack release `9.7.2-3-CE-ubuntu24.04-r10`
+# Percona 9.7.2-3 — ReadyStack release `9.7.2-3-CE-ubuntu24.04-r11`
 
-Generated 2026-12-22 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
+Generated 2026-12-24 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
 
 ## Release
 
-- **Image:** `readystack/percona:9.7.2-3-CE-ubuntu24.04-r10` (linux/amd64). Index digest `sha256:6511155531370f6a10fd489375a1173efa15c483eb12b3d6b198085d4c6993d9` [`docs/provenance/LOCKED_DIGEST.txt`].
-- **Image manifest digest:** `sha256:191ba2b93fecdfd3a001014870ea0183fc96c3e4d60bb57500798e24a2ecfa9a` [`TARGET_DIGEST.txt`].
+- **Image:** `readystack/percona:9.7.2-3-CE-ubuntu24.04-r11` (linux/amd64). Index digest `sha256:356a47af7927106ae8bdacf30149513a35a1f5d737d0653343c9298791736a39` [`docs/provenance/LOCKED_DIGEST.txt`].
+- **Image manifest digest:** `sha256:3cdd502331be420f84a8729f04fa1be957ad4ebd51e3910bdc687fd8cc548372` [`TARGET_DIGEST.txt`].
 - **Upstream:** Percona 9.7.2-3 built from source at `Percona-Server-9.7.2-3` of https://github.com/percona/percona-server — upstream notes: https://github.com/percona/percona-server/releases/tag/Percona-Server-9.7.2-3 [`docs/provenance/BUILD_RECIPE.json`].
 - **Base image:** `ubuntu:24.04`; runtime user `mysql`.
 - **Build:** `source-rebuild-c`, compiled offline with `--network=none`.
-- **Supersedes:** ReadyStack release `9.7.2-3-CE-ubuntu24.04-r9`.
+- **Supersedes:** ReadyStack release `9.7.2-3-CE-ubuntu24.04-r10`.
 
 ## What changed in this release
 
 - Upstream version unchanged (9.7.2-3); ReadyStack rebuild.
-- Percona 9.7.2-3 is unchanged from the release this supersedes (9.7.2-3-CE-ubuntu24.04-r9); this release rebuilds it. Changes: libgssapi-krb5-2 moves from 1.20.1-6ubuntu2.12 to 1.20.1-6ubuntu2.13 (USN-9887-1); libk5crypto3 moves from 1.20.1-6ubuntu2.12 to 1.20.1-6ubuntu2.13 (USN-9887-1); libkrb5-3 moves from 1.20.1-6ubuntu2.12 to 1.20.1-6ubuntu2.13 (USN-9887-1); libkrb5support0 moves from 1.20.1-6ubuntu2.12 to 1.20.1-6ubuntu2.13 (USN-9887-1). Settings, ports and data volumes are those of 9.7.2-3-CE-ubuntu24.04-r9: replace the container with this image on the same volumes.
+- Percona 9.7.2-3 is unchanged from the release this supersedes (9.7.2-3-CE-ubuntu24.04-r10); this release rebuilds it. Changes: libc-bin moves from 2.39-0ubuntu8.13 to 2.39-0ubuntu8.14 (UBUNTU-CVE-2026-146837); libc6 moves from 2.39-0ubuntu8.13 to 2.39-0ubuntu8.14 (UBUNTU-CVE-2026-146837). Settings, ports and data volumes are those of 9.7.2-3-CE-ubuntu24.04-r10: replace the container with this image on the same volumes.
 
-## Security status at release (measured 2026-12-22)
+## Security status at release (measured 2026-12-24)
 
 - **Docker Scout:** 0 fixable critical/high vulnerabilities; runs as `mysql` (non-root); SBOM + provenance attestations present (SPDX SBOM + SLSA v1) [`docs/provenance/SCOUT_VERDICT.json`].
 - **OSV cross-check:** no fixable critical/high vulnerability beyond Docker Scout's findings.
-- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/percona:9.7.2-3-CE-ubuntu24.04-r10` (signatures are recorded in the public Sigstore transparency log).
+- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/percona:9.7.2-3-CE-ubuntu24.04-r11` (signatures are recorded in the public Sigstore transparency log).
 - **ReadyStack release check at release:** passed (ReadyStack's own test, not a Docker Scout grade). Vulnerabilities are disclosed every day and the image never changes, so it is re-checked daily, beside Docker Scout's own dated grade, at https://readystack.dev/queue.
 - **Before exposing this service:** MYSQL_ROOT_HOST defaults to %, so root can log in over the network with its password; set MYSQL_ROOT_HOST=localhost on the first start to create no network root account, or restrict it to an address or subnet.
 - **Before exposing this service:** The TLS certificate the server generates on its first start is self-signed; clients that verify certificates need your own certificate, configured with ssl_cert and ssl_key in a file under /etc/mysql/conf.d/.
@@ -28,7 +28,7 @@ Generated 2026-12-22 from this release's build records and strategy. Statements 
 
 ## Reproducibility
 
-Rebuilds offline from this archive to the identical image digest `sha256:191ba2b93fecdfd3a001014870ea0183fc96c3e4d60bb57500798e24a2ecfa9a`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
+Rebuilds offline from this archive to the identical image digest `sha256:3cdd502331be420f84a8729f04fa1be957ad4ebd51e3910bdc687fd8cc548372`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
 
 ## Validation
 
@@ -36,7 +36,7 @@ Rebuilds offline from this archive to the identical image digest `sha256:191ba2b
 
 ## Known issues
 
-- None found (reviewed by held semantic review (Claude) on 2026-12-22).
+- None found (reviewed by held semantic review (Claude) on 2026-12-24).
 
 ## Defects fixed
 
@@ -47,7 +47,7 @@ Rebuilds offline from this archive to the identical image digest `sha256:191ba2b
 ```
 sha256sum -c CHECKSUMS.sha256
 ./BUILD_OFFLINE.sh && ./VERIFY_OFFLINE.sh --online
-cosign verify --key https://readystack.dev/keys/cosign.pub readystack/percona:9.7.2-3-CE-ubuntu24.04-r10
+cosign verify --key https://readystack.dev/keys/cosign.pub readystack/percona:9.7.2-3-CE-ubuntu24.04-r11
 ```
 
 ReadyStack records every signature in the public Sigstore transparency log (Rekor), so the command needs no extra flags.
